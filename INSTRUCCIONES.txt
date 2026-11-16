@@ -1,0 +1,10 @@
+SMART GLASSES AI - VERSION CORREGIDA
+
+1. Descomprime este ZIP y abre la carpeta SmartGlassesAI en Android Studio.
+2. Copia tu archivo original app/google-services.json a app/google-services.json dentro de este proyecto. Se excluyó del ZIP compartible por precaución.
+3. Sincroniza Gradle e instala la aplicación en tu Android.
+4. En Firebase Console > App Check, registra el token de depuración de la instalación si usas DebugAppCheckProviderFactory. Busca el token en Logcat al iniciar la app. No compartas ese token públicamente.
+5. Si sigue apareciendo 'Firebase App Check token is invalid', revisa que el proyecto Firebase del archivo google-services.json corresponda a la app registrada, que App Check esté configurado para el proveedor y que el token de depuración esté registrado.
+6. Pulsa Hablar, concede permiso al micrófono, habla y espera la respuesta. La app reproducirá la respuesta con TextToSpeech.
+
+NOTAS: No se verificó compilación en este entorno. Bluetooth, traducción y proyección en gafas requieren especificaciones de hardware. La app utiliza Firebase AI y necesita configuración válida del proyecto Firebase.

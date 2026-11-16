@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "788857678911",
+    "project_id": "smartglassesai-3068f",
+    "storage_bucket": "smartglassesai-3068f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:788857678911:android:fee10e7d4334946f995c8a",
+        "android_client_info": {
+          "package_name": "com.jacobo.smartglasses"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQwj3f1ilFqMj98TL6sXDogh6VA-Lzsx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
