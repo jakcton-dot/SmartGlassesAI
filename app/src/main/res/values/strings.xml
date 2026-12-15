@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">SmartGlassesAI</string>
+    <string name="even_accessibility_label">Even (SmartGlasses AI)</string>
+    <string name="even_accessibility_description">Permite que Even, tu asistente de voz, vaya al inicio, atrás o a las apps recientes y abra apps cuando se lo pides. Even no lee el contenido de tu pantalla.</string>
 </resources>

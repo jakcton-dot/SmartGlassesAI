@@ -3,9 +3,40 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Even: escuchar «Hola Even» en segundo plano -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Even: mostrarse como "Live Update" (chip arriba a la izquierda / Now Bar de Samsung) -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Even: círculo que se mueve con la voz -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Even: alarmas y temporizadores -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Even: poder ver qué apps hay instaladas para abrirlas por su nombre -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
 
     <application
@@ -40,6 +71,26 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
 
+        </service>
+
+        <!-- Even: escucha «Hola Even» con la app cerrada -->
+        <service
+            android:name=".EvenListenerService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- Even: control del celular (inicio, atrás, recientes) -->
+        <service
+            android:name=".EvenAccessibilityService"
+            android:exported="false"
+            android:label="@string/even_accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/even_accessibility" />
         </service>
 
     </application>

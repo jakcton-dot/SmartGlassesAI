@@ -1,53 +1,81 @@
 package com.jacobo.smartglasses.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import com.jacobo.smartglasses.AccentColor
+import com.jacobo.smartglasses.ThemeMode
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
+/** true si, con el tema elegido, la app se ve oscura. */
+@Composable
+fun ThemeMode.isDark(): Boolean = when (this) {
+    ThemeMode.SISTEMA -> isSystemInDarkTheme()
+    ThemeMode.CLARO -> false
+    ThemeMode.OSCURO, ThemeMode.NEGRO -> true
+}
 
 @Composable
 fun SmartGlassesAITheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    themeMode: ThemeMode,
+    accent: AccentColor,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val dark = themeMode.isDark()
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = when {
+        // Negro puro: ahorra batería en pantallas AMOLED.
+        themeMode == ThemeMode.NEGRO -> darkColorScheme(
+            primary = accent.onDark,
+            onPrimary = Color(0xFF0A0A0A),
+            secondaryContainer = accent.onDark.copy(alpha = 0.22f),
+            onSecondaryContainer = Color(0xFFF1F1F1),
+            background = Color.Black,
+            onBackground = Color(0xFFF1F1F1),
+            surface = Color(0xFF0E0E0E),
+            onSurface = Color(0xFFF1F1F1),
+            surfaceVariant = Color(0xFF1A1A1A),
+            onSurfaceVariant = Color(0xFFA8A8A8),
+            surfaceContainer = Color(0xFF0E0E0E),
+            outline = Color(0xFF3A3A3A),
+            outlineVariant = Color(0xFF242424)
+        )
+
+        // Oscuro: el azul marino original del prototipo.
+        dark -> darkColorScheme(
+            primary = accent.onDark,
+            onPrimary = Color(0xFF00201C),
+            secondaryContainer = accent.onDark.copy(alpha = 0.22f),
+            onSecondaryContainer = Color(0xFFF1F7FF),
+            background = Color(0xFF091525),
+            onBackground = Color(0xFFF1F7FF),
+            surface = Color(0xFF14253A),
+            onSurface = Color(0xFFF1F7FF),
+            surfaceVariant = Color(0xFF1C3049),
+            onSurfaceVariant = Color(0xFFB4C7D7),
+            surfaceContainer = Color(0xFF0F1D2F),
+            outline = Color(0xFF30445A),
+            outlineVariant = Color(0xFF223449)
+        )
+
+        // Claro.
+        else -> lightColorScheme(
+            primary = accent.onLight,
+            onPrimary = Color.White,
+            secondaryContainer = accent.onLight.copy(alpha = 0.16f),
+            onSecondaryContainer = Color(0xFF0B1B2B),
+            background = Color(0xFFF3F7FA),
+            onBackground = Color(0xFF0B1B2B),
+            surface = Color.White,
+            onSurface = Color(0xFF0B1B2B),
+            surfaceVariant = Color(0xFFE6EDF2),
+            onSurfaceVariant = Color(0xFF4A5D6E),
+            surfaceContainer = Color.White,
+            outline = Color(0xFFC3D0DA),
+            outlineVariant = Color(0xFFDDE6EC)
+        )
     }
 
     MaterialTheme(
